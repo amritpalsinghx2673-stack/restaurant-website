@@ -1,0 +1,999 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Arch Bistro — Artisanal Thalis &amp; 3D Platters</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cdb5159d8a1eb2ea===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8F3B0D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#AE5224',
+        'on-primary-container': '#FFECE5',
+        'secondary': '#B12D02',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FE6339',
+        'on-secondary-container': '#5D1300',
+        'tertiary': '#365B4D',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#4E7465',
+        'on-tertiary-container': '#CFF8E6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFF8F7',
+        'on-background': '#2B1616',
+        'surface': '#FFF8F7',
+        'surface-dim': '#F7D1D0',
+        'surface-bright': '#FFF8F7',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFF0EF',
+        'surface-container': '#FFE9E8',
+        'surface-container-high': '#FFE1E0',
+        'surface-container-highest': '#FFDAD9',
+        'on-surface': '#2B1616',
+        'surface-variant': '#F9DDD2',
+        'on-surface-variant': '#56433B',
+        'outline': '#897269',
+        'outline-variant': '#DCC1B6',
+        'inverse-surface': '#422A2A',
+        'inverse-on-surface': '#FFEDEC',
+        'inverse-primary': '#FFB596',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Bodoni"', 'sans-serif'],
+        'headline': ['"Libre Bodoni"', 'sans-serif'],
+        'title': ['"Epilogue"', 'sans-serif'],
+        'body': ['"Epilogue"', 'sans-serif'],
+        'label': ['"Epilogue"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'platter-tilt': '280ms',
+        'surface-enter': '350ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'platter-tilt': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'platter-tilt': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&amp;family=Libre+Bodoni:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* 3D Platter Stage & Tactile Animations */
+    .platter-scene {
+      perspective: 1100px;
+    }
+    .platter-3d {
+      transform-style: preserve-3d;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .platter-3d.is-spinning {
+      animation: platterTurntable 18s linear infinite;
+    }
+    .platter-3d.is-spinning:hover {
+      animation-play-state: paused;
+    }
+    .platter-depth-rim {
+      transform: translateZ(-14px);
+    }
+    .platter-callout {
+      transform: translateZ(34px);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease-out;
+    }
+    .platter-sheen {
+      background: radial-gradient(circle at var(--sheen-x, 35%) var(--sheen-y, 30%), rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 60%);
+      pointer-events: none;
+    }
+    @keyframes platterTurntable {
+      0%   { transform: rotateX(14deg) rotateY(0deg) rotateZ(0deg); }
+      25%  { transform: rotateX(10deg) rotateY(8deg) rotateZ(90deg); }
+      50%  { transform: rotateX(14deg) rotateY(0deg) rotateZ(180deg); }
+      75%  { transform: rotateX(10deg) rotateY(-8deg) rotateZ(270deg); }
+      100% { transform: rotateX(14deg) rotateY(0deg) rotateZ(360deg); }
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-6px); }
+    }
+    .animate-float-soft {
+      animation: floatSoft 4.5s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .platter-3d.is-spinning,
+      .animate-float-soft {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 border-b border-outline-variant bg-surface/95">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-gutter-md py-gutter-md lg:px-page-margin">
+        <a href="#top" class="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">architecture</span>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">The Arch Bistro</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-8">
+          <a href="#platter-stage" class="font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:text-primary" data-design-text-token="label-lg">3D Platters</a>
+          <a href="#menu" class="font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:text-primary" data-design-text-token="label-lg">Menu &amp; Order</a>
+          <a href="#story" class="font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:text-primary" data-design-text-token="label-lg">Our Story</a>
+          <a href="#reserve" class="font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:text-primary" data-design-text-token="label-lg">Reservations</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <!-- COMPONENT: button-with-icon (Order Bag) -->
+          <button id="open-cart-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2 rounded-full bg-surface-container px-5 py-2.5 text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container-high active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">shopping_bag</span>
+            <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">Order (<span id="cart-count">2</span>)</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="#reserve" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-primary px-6 py-2.5 text-on-primary shadow-sm transition-transform duration-state-change ease-state-change hover:bg-primary-container active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Reserve a Table</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Centered Typographic Masthead + Interactive 3D Rotating Platter Stage -->
+      <section id="platter-stage" class="mx-auto max-w-7xl px-gutter-md pt-12 pb-section lg:px-page-margin">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="font-label text-label-sm uppercase tracking-widest text-primary mb-3" data-design-text-token="label-sm">
+            Neighborhood Indian Bistro · Est. 2019
+          </p>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance mb-5" data-design-text-token="display-lg">
+            Handcrafted Thalis, Served in Living Relief
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty mx-auto max-w-2xl mb-8" data-design-text-token="body-lg">
+            Slow-simmered regional curries, warm hand-rolled rotis, and saffron lassis arranged on hammered steel platters. Tilt, spin, and explore every katori in 3D before you order.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <a href="#menu" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-primary px-7 py-3.5 text-on-primary shadow-sm transition-transform duration-state-change ease-state-change hover:bg-primary-container active:scale-95">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Order Platters Online</span>
+            </a>
+            <a href="#reserve" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full bg-surface-container px-7 py-3.5 text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container-high active:scale-95">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Book an Evening Table</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3D Platter Stage Container -->
+        <div class="mt-12 rounded-xl bg-surface-container-low p-6 md:p-10 shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+            <!-- Left: Interactive 3D Platter Turntable -->
+            <div class="lg:col-span-7 flex flex-col items-center">
+              <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
+                <!-- COMPONENT: chip-with-icon -->
+                <button id="toggle-spin-btn" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" aria-pressed="true" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-on-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">360</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Auto-Rotate 3D: On</span>
+                </button>
+
+                <button id="reset-tilt-btn" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-lowest px-4 py-2 text-on-surface transition-colors duration-state-change hover:bg-surface-container">
+                  <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">center_focus_strong</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Reset Angle</span>
+                </button>
+
+                <span class="font-label text-label-sm text-on-surface-variant px-2" data-design-text-token="label-sm">
+                  Move pointer over platter to tilt in 3D
+                </span>
+              </div>
+
+              <!-- 3D Perspective Stage -->
+              <div id="platter-tilt-zone" class="platter-scene relative flex h-[380px] w-[380px] md:h-[440px] md:w-[440px] items-center justify-center cursor-grab active:cursor-grabbing">
+                <!-- Grounded ambient shadow -->
+                <div class="absolute bottom-4 h-12 w-72 rounded-full bg-on-surface/15 blur-xl pointer-events-none"></div>
+
+                <!-- 3D Platter Object -->
+                <div id="platter-3d-disc" class="platter-3d is-spinning relative h-[340px] w-[340px] md:h-[400px] md:w-[400px] rounded-full shadow-2xl">
+                  <!-- Metallic 3D Rim Depth -->
+                  <div class="platter-depth-rim absolute inset-0 rounded-full bg-outline/30"></div>
+
+                  <!-- Main Platter Photo -->
+                  <div class="relative h-full w-full overflow-hidden rounded-full bg-surface-container-lowest ring-4 ring-surface-container-lowest">
+                    <img id="active-platter-img" src="https://lh3.googleusercontent.com/aida/ALJJyrB5mgdKzu6-r1_KsiUiO6RJalOZYqG1cWlt2EYQv99hejX707akfYIdrcUVNteIR6QcOO2FVwdVeGaUBLDeM64I1BYzzI2vpaCQrTZBur9bFIxusMo56hUhlYLBSeJMdxWwOmSE-UOWcd4YiG1zpZRb52BQ4KLq-yYm_RRnaWvvTxvJZCxvHIepoAxnUh5XM69D7NvTWihbCV9Gg0ym1UpvBDD_8HLLM0U_II0Eth1sn7hgYWfmTTDyo54p" alt="Royal Gujarati Thali 3D Platter" class="h-full w-full object-cover scale-110 transition-opacity duration-surface-enter" data-stitch-original-src="79a7f2b6d3019dad===../../uploads/gemini_generated_image_lmclirlmclirlmcl-bcda50.png">
+                    <div id="platter-sheen" class="platter-sheen absolute inset-0 rounded-full"></div>
+                  </div>
+
+                  <!-- Floating 3D Callout Badges -->
+                  <div class="platter-callout animate-float-soft absolute -top-2 right-6 rounded-full bg-surface-container-lowest px-3.5 py-1.5 shadow-md">
+                    <span id="callout-1" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Paneer Makhani</span>
+                  </div>
+                  <div class="platter-callout animate-float-soft absolute bottom-6 -left-4 rounded-full bg-surface-container-lowest px-3.5 py-1.5 shadow-md" style="animation-delay: 1.2s;">
+                    <span id="callout-2" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Warm Gulab Jamun</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Active Platter Details & Platter Switcher -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+              <div class="rounded-md bg-surface-container-lowest p-6 shadow-sm">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span id="active-platter-tag" class="inline-flex items-center rounded-full bg-tertiary px-3 py-1 font-label text-label-sm text-on-tertiary" data-design-text-token="label-sm">12-Bowl Feast</span>
+                  <span id="active-platter-price" class="font-mono text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">$28.00</span>
+                </div>
+                <h2 id="active-platter-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2" data-design-text-token="headline-lg">
+                  Royal Gujarati Thali
+                </h2>
+                <p id="active-platter-desc" class="font-body text-body-md text-on-surface-variant mb-5" data-design-text-token="body-md">
+                  Our signature hammered-steel platter featuring paneer makhani, yellow dal tadka, spiced chana, aloo gobi, boondi raita, mint chutney, phulka rotis, poori, papad, and warm gulab jamun.
+                </p>
+                <div class="flex flex-wrap items-center gap-3">
+                  <button id="add-active-platter-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-on-primary shadow-sm transition-transform duration-state-change hover:bg-primary-container active:scale-95">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Add Platter to Order</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 4-Platter Selector Grid -->
+              <div>
+                <p class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant mb-3" data-design-text-token="label-sm">
+                  Switch 3D Platter
+                </p>
+                <div class="grid grid-cols-2 gap-3" id="platter-selector-grid">
+                  <button type="button" data-platter-key="royal" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="platter-pick flex items-center gap-3 rounded-md bg-surface-container-lowest p-3 text-left ring-2 ring-primary transition-transform duration-platter-tilt hover:-translate-y-0.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5mgdKzu6-r1_KsiUiO6RJalOZYqG1cWlt2EYQv99hejX707akfYIdrcUVNteIR6QcOO2FVwdVeGaUBLDeM64I1BYzzI2vpaCQrTZBur9bFIxusMo56hUhlYLBSeJMdxWwOmSE-UOWcd4YiG1zpZRb52BQ4KLq-yYm_RRnaWvvTxvJZCxvHIepoAxnUh5XM69D7NvTWihbCV9Gg0ym1UpvBDD_8HLLM0U_II0Eth1sn7hgYWfmTTDyo54p" alt="Royal Gujarati Thali" class="h-12 w-12 rounded-full object-cover shrink-0" data-stitch-original-src="79a7f2b6d3019dad===../../uploads/gemini_generated_image_lmclirlmclirlmcl-bcda50.png">
+                    <div>
+                      <p class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Royal Thali</p>
+                      <p class="font-mono text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">$28.00</p>
+                    </div>
+                  </button>
+
+                  <button type="button" data-platter-key="festive" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="platter-pick flex items-center gap-3 rounded-md bg-surface-container-lowest p-3 text-left transition-transform duration-platter-tilt hover:-translate-y-0.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9OdyFgKjUhZmBXz2RKmNPZf018_INO__rKePEreLf72J7TEPFxXq4UCVTMMItvB7yOvE4_pQBfr9nFB8JUcif50Wo1mFjgaEIO6WsLhTlP3gi2o2SNLj1GV4JEb-Vfqv5_cFHwLFOFwxWkqdifk4baQANSvd3bqvdP3CRCJ5C-5fRGH6k28lX4igMNOTwPxNyOsiueSaKuGDcsMPyUA4q3HOQpKsRmYGogZUlTFwc_1Xh_EHaBHj1OW9s" alt="Festive Saffron Thali" class="h-12 w-12 rounded-full object-cover shrink-0" data-stitch-original-src="776600d43a33981d===../../uploads/gemini_generated_image_z2ooyvz2ooyvz2oo-77e2de.png">
+                    <div>
+                      <p class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Festive Saffron</p>
+                      <p class="font-mono text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">$32.00</p>
+                    </div>
+                  </button>
+
+                  <button type="button" data-platter-key="kadhi" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="platter-pick flex items-center gap-3 rounded-md bg-surface-container-lowest p-3 text-left transition-transform duration-platter-tilt hover:-translate-y-0.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDcFFyk8VswhvjIKG7-2npU9qRG2dYVOxFsRA61lt-ePNjs89p_98QPXJGISCJbKazdEU1BcKNJS8hyfSgnF7uKjfBJHdsZpyT6sRmVofdbIflEQ4IGj04pt2vlxAsYTbcNhUaxXK0GILT8lMM_tLRzR0742x5j5Cj9JD31N8ukvbHfa8tjeTolyaVfSE86NUB1Twfa371jALbPK6szRaT3aiNwJzmnYojeJs-Lp8JdzYkFRlzi6Nk5R7m1" alt="Kadhi &amp; Basmati Thali" class="h-12 w-12 rounded-full object-cover shrink-0" data-stitch-original-src="77cc273ffa9f0f03===../../uploads/kadhi-curry-and-basmati-rice-thali-f3d6d2.png">
+                    <div>
+                      <p class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Kadhi &amp; Rice</p>
+                      <p class="font-mono text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">$18.00</p>
+                    </div>
+                  </button>
+
+                  <button type="button" data-platter-key="sev" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="platter-pick flex items-center gap-3 rounded-md bg-surface-container-lowest p-3 text-left transition-transform duration-platter-tilt hover:-translate-y-0.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrD7YuOd_-b5Ht5gndtD6b5XI4OFGLVwkVyCi6pfSEmZNOeu34m1GWvLTV1z3CwhAKIhGPvYpYx7IBBsk-pSDAb_PERU5ecdmX7G2K29ICGrWJyKdYQyYcjG5UE7KFFZAcRuzDuN8p5hj2kFerQ565dgLHW71NbITbaNk_gSWkte2JRF4yUIBYILAawqQ58kITScKUm8iPKthCL_WAL611Gn7fNYR8MkLy7k53ZSGVj0Dnilu8yzW2G749HZ" alt="Sev Tameta Bowl" class="h-12 w-12 rounded-full object-cover shrink-0" data-stitch-original-src="403332ed07dd8ea1===../../uploads/vibrant-sev-tomato-curry-bowl-d0274d.png">
+                    <div>
+                      <p class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Sev Tameta</p>
+                      <p class="font-mono text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">$16.00</p>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Menu & Online Ordering -->
+      <section id="menu" class="bg-surface-container-low py-section">
+        <div class="mx-auto max-w-7xl px-gutter-md lg:px-page-margin">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+              <p class="font-label text-label-sm uppercase tracking-widest text-primary mb-2" data-design-text-token="label-sm">
+                Kitchen &amp; Beverage Bar
+              </p>
+              <h2 class="font-headline text-headline-lg-mobile md:text-display-md text-on-surface" data-design-text-token="display-md">
+                Menu &amp; Online Ordering
+              </h2>
+            </div>
+
+            <!-- COMPONENT: tabs-horizontal -->
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+              <div role="tablist" aria-label="Menu categories" class="inline-flex flex-wrap items-center gap-1 rounded-full bg-surface-container p-1">
+                <button role="tab" data-category="all" aria-selected="true" class="menu-tab rounded-full bg-primary px-5 py-2 text-on-primary transition-colors duration-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">All Dishes</span>
+                </button>
+                <button role="tab" data-category="thali" aria-selected="false" class="menu-tab rounded-full px-5 py-2 text-on-surface-variant transition-colors duration-state-change hover:text-on-surface">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Thalis</span>
+                </button>
+                <button role="tab" data-category="curry" aria-selected="false" class="menu-tab rounded-full px-5 py-2 text-on-surface-variant transition-colors duration-state-change hover:text-on-surface">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Curries</span>
+                </button>
+                <button role="tab" data-category="drink" aria-selected="false" class="menu-tab rounded-full px-5 py-2 text-on-surface-variant transition-colors duration-state-change hover:text-on-surface">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Craft Drinks</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dish Cards Grid -->
+          <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+
+            <!-- Item 1 -->
+            <article data-category="thali" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card flex h-full flex-col justify-between rounded-md bg-surface-container-lowest p-5 shadow-sm transition-transform duration-platter-tilt hover:-translate-y-1">
+              <div>
+                <div class="mb-4 h-52 w-full overflow-hidden rounded bg-surface-container-low">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5mgdKzu6-r1_KsiUiO6RJalOZYqG1cWlt2EYQv99hejX707akfYIdrcUVNteIR6QcOO2FVwdVeGaUBLDeM64I1BYzzI2vpaCQrTZBur9bFIxusMo56hUhlYLBSeJMdxWwOmSE-UOWcd4YiG1zpZRb52BQ4KLq-yYm_RRnaWvvTxvJZCxvHIepoAxnUh5XM69D7NvTWihbCV9Gg0ym1UpvBDD_8HLLM0U_II0Eth1sn7hgYWfmTTDyo54p" alt="Royal Gujarati Thali" class="h-full w-full object-cover" data-stitch-original-src="79a7f2b6d3019dad===../../uploads/gemini_generated_image_lmclirlmclirlmcl-bcda50.png">
+                </div>
+                <header class="mb-2 flex items-start justify-between gap-2">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Royal Gujarati Thali</h3>
+                  <span class="font-mono text-mono-md text-primary tabular-nums shrink-0" data-design-text-token="mono-md">$28.00</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant mb-4" data-design-text-token="body-md">
+                  Twelve seasonal katoris with paneer makhani, dal tadka, boondi raita, phulka rotis, and gulab jamun.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between pt-3 border-t border-outline-variant/50">
+                <span class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">Vegetarian · Signature</span>
+                <button type="button" data-add-id="royal-thali" data-add-name="Royal Gujarati Thali" data-add-price="28.00" class="add-to-order-btn inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-on-primary transition-colors duration-state-change hover:bg-primary-container">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Add to Order</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Item 2 -->
+            <article data-category="thali" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card flex h-full flex-col justify-between rounded-md bg-surface-container-lowest p-5 shadow-sm transition-transform duration-platter-tilt hover:-translate-y-1">
+              <div>
+                <div class="mb-4 h-52 w-full overflow-hidden rounded bg-surface-container-low">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9OdyFgKjUhZmBXz2RKmNPZf018_INO__rKePEreLf72J7TEPFxXq4UCVTMMItvB7yOvE4_pQBfr9nFB8JUcif50Wo1mFjgaEIO6WsLhTlP3gi2o2SNLj1GV4JEb-Vfqv5_cFHwLFOFwxWkqdifk4baQANSvd3bqvdP3CRCJ5C-5fRGH6k28lX4igMNOTwPxNyOsiueSaKuGDcsMPyUA4q3HOQpKsRmYGogZUlTFwc_1Xh_EHaBHj1OW9s" alt="Festive Saffron Thali" class="h-full w-full object-cover" data-stitch-original-src="776600d43a33981d===../../uploads/gemini_generated_image_z2ooyvz2ooyvz2oo-77e2de.png">
+                </div>
+                <header class="mb-2 flex items-start justify-between gap-2">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Festive Saffron Thali</h3>
+                  <span class="font-mono text-mono-md text-primary tabular-nums shrink-0" data-design-text-token="mono-md">$32.00</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant mb-4" data-design-text-token="body-md">
+                  Cashew-saffron pulao, palak paneer, beetroot raita, kadhi, poori, and saffron pistachio halwa.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between pt-3 border-t border-outline-variant/50">
+                <span class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">Chef Special</span>
+                <button type="button" data-add-id="festive-thali" data-add-name="Festive Saffron Thali" data-add-price="32.00" class="add-to-order-btn inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-on-primary transition-colors duration-state-change hover:bg-primary-container">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Add to Order</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Item 3 -->
+            <article data-category="thali" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card flex h-full flex-col justify-between rounded-md bg-surface-container-lowest p-5 shadow-sm transition-transform duration-platter-tilt hover:-translate-y-1">
+              <div>
+                <div class="mb-4 h-52 w-full overflow-hidden rounded bg-surface-container-low">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDcFFyk8VswhvjIKG7-2npU9qRG2dYVOxFsRA61lt-ePNjs89p_98QPXJGISCJbKazdEU1BcKNJS8hyfSgnF7uKjfBJHdsZpyT6sRmVofdbIflEQ4IGj04pt2vlxAsYTbcNhUaxXK0GILT8lMM_tLRzR0742x5j5Cj9JD31N8ukvbHfa8tjeTolyaVfSE86NUB1Twfa371jALbPK6szRaT3aiNwJzmnYojeJs-Lp8JdzYkFRlzi6Nk5R7m1" alt="Kadhi Curry &amp; Basmati Rice Thali" class="h-full w-full object-cover" data-stitch-original-src="77cc273ffa9f0f03===../../uploads/kadhi-curry-and-basmati-rice-thali-f3d6d2.png">
+                </div>
+                <header class="mb-2 flex items-start justify-between gap-2">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Kadhi &amp; Basmati Thali</h3>
+                  <span class="font-mono text-mono-md text-primary tabular-nums shrink-0" data-design-text-token="mono-md">$18.00</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant mb-4" data-design-text-token="body-md">
+                  Velvety yogurt-gram curry tempered with curry leaves, dried red chilies, and steamed aged basmati rice.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between pt-3 border-t border-outline-variant/50">
+                <span class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">Gluten-Free · Mild</span>
+                <button type="button" data-add-id="kadhi-thali" data-add-name="Kadhi &amp; Basmati Thali" data-add-price="18.00" class="add-to-order-btn inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-on-primary transition-colors duration-state-change hover:bg-primary-container">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Add to Order</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Item 4 -->
+            <article data-category="curry" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card flex h-full flex-col justify-between rounded-md bg-surface-container-lowest p-5 shadow-sm transition-transform duration-platter-tilt hover:-translate-y-1">
+              <div>
+                <div class="mb-4 h-52 w-full overflow-hidden rounded bg-surface-container-low">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTVKiiudSlO8eLi3yfH4XweF9OutUkOgimNEaBqsRxKaEfxjyMrDXGB20kCHqUJBdAf38vFE9hd3Im5JbWbhJD-wMqQd-tYVyiqI46QEvGdc_iuIgFdEnkhwjhH2UzA11PtyfS38RL6l6c-ZwgqwC25BmLpGY1Gnlb2wGsYpHNNhUtDk6r6cb3EDHaLomP73I5hqORNPdNn_nWAKObfVawOjV6JvNIcOLL9TPNgevOVo89CdrEWXVVXMLH" alt="Sev Tameta Curry Bowl" class="h-full w-full object-cover" data-stitch-original-src="db2ae15101572009===../../uploads/gemini_generated_image_t9ddr0t9ddr0t9dd-1997d0.png">
+                </div>
+                <header class="mb-2 flex items-start justify-between gap-2">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Sev Tameta Curry Bowl</h3>
+                  <span class="font-mono text-mono-md text-primary tabular-nums shrink-0" data-design-text-token="mono-md">$16.00</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant mb-4" data-design-text-token="body-md">
+                  Sweet-tangy heirloom tomato curry finished with crispy besan sev, red onion, fresh lime, and cilantro.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between pt-3 border-t border-outline-variant/50">
+                <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Medium Spice</span>
+                <button type="button" data-add-id="sev-tameta" data-add-name="Sev Tameta Curry Bowl" data-add-price="16.00" class="add-to-order-btn inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-on-primary transition-colors duration-state-change hover:bg-primary-container">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Add to Order</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Item 5 -->
+            <article data-category="drink" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card flex h-full flex-col justify-between rounded-md bg-surface-container-lowest p-5 shadow-sm transition-transform duration-platter-tilt hover:-translate-y-1">
+              <div>
+                <div class="mb-4 h-52 w-full overflow-hidden rounded bg-surface-container-lowest">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBuYh6v-c3jd0UojLq-qGQG6uaNQp1dOoFhRmJdF8Ttc7zczwXJdeuBgJuwD71mOV0287u01MG3TwlJnd3QQXXzGqVxUAsaPkZUX19-PoCPOONn7tNeW1hNs_Fzw73WgQnqRMS68HcU-cUF0gBeYHm-jK9JK46P27i-NdW215SDZOEyrdnHTdS1QxCNQI1_2Kc8Qm6Z4BEYVADObSjRzzVQ7s-tdqhIgQCn3bQn5-tSzQcXOtC95q4sMd4" alt="Saffron Pistachio Mango Lassi" class="h-full w-full object-contain p-2" data-stitch-original-src="cc1034bb4d00066e===../../uploads/mango-lassi-with-pistachio-garnish-17a395.png">
+                </div>
+                <header class="mb-2 flex items-start justify-between gap-2">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Saffron Mango Lassi</h3>
+                  <span class="font-mono text-mono-md text-primary tabular-nums shrink-0" data-design-text-token="mono-md">$7.50</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant mb-4" data-design-text-token="body-md">
+                  Alphonso mango churned with house-cultured yogurt, crushed green pistachios, and Kashmiri saffron threads.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between pt-3 border-t border-outline-variant/50">
+                <span class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">Craft Drink · Chilled</span>
+                <button type="button" data-add-id="mango-lassi" data-add-name="Saffron Mango Lassi" data-add-price="7.50" class="add-to-order-btn inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-on-primary transition-colors duration-state-change hover:bg-primary-container">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Add to Order</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Item 6 -->
+            <article data-category="drink" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card flex h-full flex-col justify-between rounded-md bg-surface-container-lowest p-5 shadow-sm transition-transform duration-platter-tilt hover:-translate-y-1">
+              <div>
+                <div class="mb-4 h-52 w-full overflow-hidden rounded bg-surface-container-lowest">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgckWTN5p2i9-OYmNOfjcq9riP8O8D7Q1DPtl3pvizRmYzvU3kNUtSHXd-ZBSZvjAv_X6QqNX-gbVvYTY3rgHjldNmlWJtzGUkW-tKGGroz0O13jlG4i95MGuHExP13GRu3ru5mKgVbljjm3FCI9ttikK9H61zmzkAJx-qDtfkaZluLiHejH7ZoB7RHQU6DrxWiNJPLq6kjFew-eYQElNz5-c0KNqY2SDc9nfu2G85Ncjf8EeBY20HIKL0" alt="Herbed Spiced Chaas" class="h-full w-full object-contain p-2" data-stitch-original-src="d9d2d61fb4e4d1dc===../../uploads/herbed-spiced-yogurt-drink-34f6b9.png">
+                </div>
+                <header class="mb-2 flex items-start justify-between gap-2">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Herbed Spiced Chaas</h3>
+                  <span class="font-mono text-mono-md text-primary tabular-nums shrink-0" data-design-text-token="mono-md">$6.00</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant mb-4" data-design-text-token="body-md">
+                  Refreshing churned buttermilk seasoned with roasted cumin, mint, cilantro, and black salt.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between pt-3 border-t border-outline-variant/50">
+                <span class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">Digestif · Savory</span>
+                <button type="button" data-add-id="spiced-chaas" data-add-name="Herbed Spiced Chaas" data-add-price="6.00" class="add-to-order-btn inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-on-primary transition-colors duration-state-change hover:bg-primary-container">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Add to Order</span>
+                </button>
+              </footer>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Story & Brick Dining Room -->
+      <section id="story" class="mx-auto max-w-7xl px-gutter-md py-section lg:px-page-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5">
+            <p class="font-label text-label-sm uppercase tracking-widest text-primary mb-2" data-design-text-token="label-sm">
+              Inside The Arch Bistro
+            </p>
+            <h2 class="font-headline text-headline-lg-mobile md:text-display-md text-on-surface mb-5" data-design-text-token="display-md">
+              Brick Arches, Copper Hoods &amp; Shared Tables
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant mb-4" data-design-text-token="body-lg">
+              Set on a quiet corner behind three arched brick windows, our dining room pairs neighborhood bistro warmth with the generosity of a Gujarati family table.
+            </p>
+            <p class="font-body text-body-md text-on-surface-variant mb-6" data-design-text-token="body-md">
+              From our open kitchen, whole spices are tempered to order in brass tadka pans, while rotis come off the tawa straight to your table.
+            </p>
+            <div class="grid grid-cols-2 gap-4 rounded-md bg-surface-container-low p-5">
+              <div>
+                <p class="font-mono text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">48 Seats</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Indoor brick dining &amp; patio</p>
+              </div>
+              <div>
+                <p class="font-mono text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">5 PM – 11 PM</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tuesday through Sunday</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 items-end">
+            <div class="overflow-hidden rounded-t-full rounded-b-md bg-surface-container-low shadow-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgsjrSABewbFJcx0ilClkA-IXgzFUYwL5rdFF9mqqyiFCRb06UIg2a9YAlmB_pGgX92KPqCSundG5Kbm5VrXFknrt6pmCXgSRLI1KNcZSVW4mzB2L3GI40_GH7wXDWnMuSmpsHm1im9T-UltOSJFgjzxIo5X8eidZu0f-_j7XB1mddXJNE-_XLJjEFkskjyNbusLxhS2pyOp-7ZyMFC9PXwvP7XGVQ6ji6uU3dMHj-9v7enmEOrQY1bLY" alt="The Arch Bistro brick corner exterior at dusk" class="h-80 w-full object-cover" data-stitch-original-src="f264c3f832b7d530===../../uploads/gemini_generated_image_omodgpomodgpomod-a96080.png">
+            </div>
+            <div class="overflow-hidden rounded-md bg-surface-container-low shadow-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNwQtNAGpkxabcAwnXlAwlJgHD9qQruMT8RW7-NhQZph5Z_EAQQRzv1BlmmFywimJZvXVP38ij-a9dviluV7cQmMqR1F8G52nzrapJYgw6fBxcWldCGVApeOblYN8p_XfkGJ17CxAiD7vRhSLGlQnjxEH6m8-FLhQOK2sNNDlXbfAjVKvBI5NDWQtLXRXsb945HBz6uyXfmAfqyMtRY-DFLPTlw5fwOW-m_QKbYB2WRVeNmDjFCqVz2lTh" alt="Warm candlelit dining room and open copper kitchen at The Arch Bistro" class="h-80 w-full object-cover" data-stitch-original-src="05a9e598311182de===../../uploads/gemini_generated_image_4hbgpr4hbgpr4hbg-4485ff.png">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Table Reservations -->
+      <section id="reserve" class="bg-surface-container py-section">
+        <div class="mx-auto max-w-4xl px-gutter-md lg:px-page-margin">
+          <div class="rounded-lg bg-surface-container-lowest p-8 md:p-10 shadow-md">
+            <div class="text-center mb-8">
+              <p class="font-label text-label-sm uppercase tracking-widest text-primary mb-2" data-design-text-token="label-sm">
+                Evening Dining
+              </p>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2" data-design-text-token="headline-lg">
+                Reserve a Table
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Choose your party size and preferred seating time in the main brick dining room or sidewalk patio.
+              </p>
+            </div>
+
+            <form id="reservation-form" class="space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label for="res-guests" class="block font-label text-label-sm text-on-surface-variant mb-1.5" data-design-text-token="label-sm">Party Size</label>
+                  <select id="res-guests" class="w-full rounded bg-surface-container-low border-outline-variant font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                    <option value="2 Guests">2 Guests</option>
+                    <option value="4 Guests" selected>4 Guests</option>
+                    <option value="6 Guests">6 Guests</option>
+                    <option value="8 Guests (Feast Table)">8 Guests (Feast Table)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="res-date" class="block font-label text-label-sm text-on-surface-variant mb-1.5" data-design-text-token="label-sm">Date</label>
+                  <input id="res-date" type="date" value="2026-12-13" class="w-full rounded bg-surface-container-low border-outline-variant font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                </div>
+
+                <div>
+                  <label for="res-seating" class="block font-label text-label-sm text-on-surface-variant mb-1.5" data-design-text-token="label-sm">Seating Area</label>
+                  <select id="res-seating" class="w-full rounded bg-surface-container-low border-outline-variant font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                    <option value="Main Brick Dining Room">Main Brick Dining Room</option>
+                    <option value="Chef&#39;s Copper Counter">Chef&#39;s Copper Counter</option>
+                    <option value="Sidewalk Patio">Sidewalk Patio</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <span class="block font-label text-label-sm text-on-surface-variant mb-2" data-design-text-token="label-sm">Available Seating Times</span>
+                <div class="flex flex-wrap items-center gap-3" id="time-slot-chips">
+                  <!-- COMPONENT: chip-action -->
+                  <button type="button" data-time="6:00 PM" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="time-chip rounded-full bg-surface-container px-4 py-2 text-on-surface transition-colors duration-state-change hover:bg-surface-container-high">
+                    <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">6:00 PM</span>
+                  </button>
+                  <button type="button" data-time="7:30 PM" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="time-chip rounded-full bg-primary px-4 py-2 text-on-primary transition-colors duration-state-change">
+                    <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">7:30 PM</span>
+                  </button>
+                  <button type="button" data-time="8:15 PM" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="time-chip rounded-full bg-surface-container px-4 py-2 text-on-surface transition-colors duration-state-change hover:bg-surface-container-high">
+                    <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">8:15 PM</span>
+                  </button>
+                  <button type="button" data-time="9:00 PM" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="time-chip rounded-full bg-surface-container px-4 py-2 text-on-surface transition-colors duration-state-change hover:bg-surface-container-high">
+                    <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">9:00 PM</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex justify-center pt-2">
+                <button id="confirm-reservation-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center rounded-full bg-primary px-8 py-3.5 text-on-primary shadow-sm transition-transform duration-state-change hover:bg-primary-container active:scale-95">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Confirm Table</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-low py-10">
+      <div class="mx-auto flex max-w-7xl flex-col md:flex-row items-start md:items-center justify-between gap-6 px-gutter-md lg:px-page-margin">
+        <div>
+          <p class="font-headline text-title-lg text-on-surface mb-1" data-design-text-token="title-lg">The Arch Bistro</p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">136 Mercer Corner · Open Tue–Sun, 5:00 PM – 11:00 PM</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="#platter-stage" class="font-label text-label-sm text-on-surface-variant hover:text-primary" data-design-text-token="label-sm">3D Platters</a>
+          <a href="#menu" class="font-label text-label-sm text-on-surface-variant hover:text-primary" data-design-text-token="label-sm">Online Order</a>
+          <a href="#reserve" class="font-label text-label-sm text-on-surface-variant hover:text-primary" data-design-text-token="label-sm">Reservations</a>
+          <span class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">(555) 234-8910</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Online Order Slide-out Drawer (COMPONENT: modal-drawer) -->
+    <dialog id="cart-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="cart-drawer-title" class="ml-auto mr-0 my-0 h-full max-h-none w-full max-w-md bg-surface-container-lowest p-6 text-on-surface shadow-2xl backdrop:bg-on-surface/40">
+      <div class="flex h-full flex-col justify-between">
+        <div>
+          <header class="mb-6 flex items-center justify-between border-b border-outline-variant pb-4">
+            <h2 id="cart-drawer-title" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Your Order Bag</h2>
+            <button id="close-cart-btn" type="button" aria-label="Close order bag" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </header>
+
+          <div id="cart-items-list" class="space-y-4">
+            <!-- Populated by script -->
+          </div>
+        </div>
+
+        <div class="border-t border-outline-variant pt-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Subtotal</span>
+            <span id="cart-subtotal" class="font-mono text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">$35.50</span>
+          </div>
+          <button id="checkout-btn" type="button" class="w-full rounded-full bg-primary py-3.5 text-on-primary shadow-sm transition-colors duration-state-change hover:bg-primary-container">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Place Pickup Order</span>
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Reservation / Order Confirmation Modal (COMPONENT: modal-standard) -->
+    <dialog id="confirm-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-desc confirm-modal-body" class="w-full max-w-md rounded-lg bg-surface-container-lowest p-6 text-on-surface shadow-xl backdrop:bg-on-surface/40">
+      <header class="mb-4 flex items-start justify-between gap-4">
+        <div>
+          <h2 id="confirm-modal-title" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Table Reserved</h2>
+          <p id="confirm-modal-desc" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">We look forward to hosting you at The Arch Bistro.</p>
+        </div>
+        <button id="close-confirm-btn" type="button" aria-label="Close dialog" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div id="confirm-modal-body" class="mb-6 rounded bg-surface-container-low p-4">
+        <p id="confirm-modal-summary" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">4 Guests · 7:30 PM · Main Brick Dining Room</p>
+      </div>
+
+      <footer class="flex items-center justify-end gap-3">
+        <button id="done-confirm-btn" type="button" class="rounded-full bg-primary px-6 py-2.5 text-on-primary hover:bg-primary-container">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Done</span>
+        </button>
+      </footer>
+    </dialog>
+
+  </div>
+
+  <script data-stitch-original-script="79a7f2b6d3019dad===../../uploads/gemini_generated_image_lmclirlmclirlmcl-bcda50.png|||776600d43a33981d===../../uploads/gemini_generated_image_z2ooyvz2ooyvz2oo-77e2de.png|||77cc273ffa9f0f03===../../uploads/kadhi-curry-and-basmati-rice-thali-f3d6d2.png|||403332ed07dd8ea1===../../uploads/vibrant-sev-tomato-curry-bowl-d0274d.png">
+    (function () {
+      // 3D Platter Data
+      var platters = {
+        royal: {
+          title: 'Royal Gujarati Thali',
+          tag: '12-Bowl Feast',
+          price: '28.00',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrB5mgdKzu6-r1_KsiUiO6RJalOZYqG1cWlt2EYQv99hejX707akfYIdrcUVNteIR6QcOO2FVwdVeGaUBLDeM64I1BYzzI2vpaCQrTZBur9bFIxusMo56hUhlYLBSeJMdxWwOmSE-UOWcd4YiG1zpZRb52BQ4KLq-yYm_RRnaWvvTxvJZCxvHIepoAxnUh5XM69D7NvTWihbCV9Gg0ym1UpvBDD_8HLLM0U_II0Eth1sn7hgYWfmTTDyo54p',
+          desc: 'Our signature hammered-steel platter featuring paneer makhani, yellow dal tadka, spiced chana, aloo gobi, boondi raita, mint chutney, phulka rotis, poori, papad, and warm gulab jamun.',
+          c1: 'Paneer Makhani',
+          c2: 'Warm Gulab Jamun'
+        },
+        festive: {
+          title: 'Festive Saffron Thali',
+          tag: 'Chef Special',
+          price: '32.00',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrB9OdyFgKjUhZmBXz2RKmNPZf018_INO__rKePEreLf72J7TEPFxXq4UCVTMMItvB7yOvE4_pQBfr9nFB8JUcif50Wo1mFjgaEIO6WsLhTlP3gi2o2SNLj1GV4JEb-Vfqv5_cFHwLFOFwxWkqdifk4baQANSvd3bqvdP3CRCJ5C-5fRGH6k28lX4igMNOTwPxNyOsiueSaKuGDcsMPyUA4q3HOQpKsRmYGogZUlTFwc_1Xh_EHaBHj1OW9s',
+          desc: 'Celebratory thali centered on cashew-saffron pulao, palak paneer, pink beetroot raita, tangy kadhi, crisp pooris, and warm pistachio halwa.',
+          c1: 'Beetroot Raita',
+          c2: 'Saffron Halwa'
+        },
+        kadhi: {
+          title: 'Kadhi & Basmati Thali',
+          tag: 'Gluten-Free · Mild',
+          price: '18.00',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDcFFyk8VswhvjIKG7-2npU9qRG2dYVOxFsRA61lt-ePNjs89p_98QPXJGISCJbKazdEU1BcKNJS8hyfSgnF7uKjfBJHdsZpyT6sRmVofdbIflEQ4IGj04pt2vlxAsYTbcNhUaxXK0GILT8lMM_tLRzR0742x5j5Cj9JD31N8ukvbHfa8tjeTolyaVfSE86NUB1Twfa371jALbPK6szRaT3aiNwJzmnYojeJs-Lp8JdzYkFRlzi6Nk5R7m1',
+          desc: 'Silky yogurt and gram-flour kadhi tempered with curry leaves, mustard seeds, and whole dried red chilies alongside fragrant aged basmati rice.',
+          c1: 'Tempered Kadhi',
+          c2: 'Aged Basmati'
+        },
+        sev: {
+          title: 'Sev Tameta Curry Bowl',
+          tag: 'Medium Spice',
+          price: '16.00',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrD7YuOd_-b5Ht5gndtD6b5XI4OFGLVwkVyCi6pfSEmZNOeu34m1GWvLTV1z3CwhAKIhGPvYpYx7IBBsk-pSDAb_PERU5ecdmX7G2K29ICGrWJyKdYQyYcjG5UE7KFFZAcRuzDuN8p5hj2kFerQ565dgLHW71NbITbaNk_gSWkte2JRF4yUIBYILAawqQ58kITScKUm8iPKthCL_WAL611Gn7fNYR8MkLy7k53ZSGVj0Dnilu8yzW2G749HZ',
+          desc: 'Sweet-tangy heirloom tomato curry topped generously with crisp gram-flour sev and fresh cilantro.',
+          c1: 'Crispy Besan Sev',
+          c2: 'Heirloom Tomato'
+        }
+      };
+
+      var activePlatterKey = 'royal';
+      var tiltZone = document.getElementById('platter-tilt-zone');
+      var disc = document.getElementById('platter-3d-disc');
+      var sheen = document.getElementById('platter-sheen');
+      var spinBtn = document.getElementById('toggle-spin-btn');
+      var resetTiltBtn = document.getElementById('reset-tilt-btn');
+      var isSpinning = true;
+
+      if (tiltZone && disc) {
+        tiltZone.addEventListener('pointermove', function (e) {
+          var rect = tiltZone.getBoundingClientRect();
+          var x = (e.clientX - rect.left) / rect.width;
+          var y = (e.clientY - rect.top) / rect.height;
+          var rotateY = (x - 0.5) * 32;
+          var rotateX = (0.5 - y) * 32;
+          disc.classList.remove('is-spinning');
+          disc.style.transform = 'rotateX(' + rotateX.toFixed(1) + 'deg) rotateY(' + rotateY.toFixed(1) + 'deg) scale(1.03)';
+          if (sheen) {
+            sheen.style.setProperty('--sheen-x', Math.round(x * 100) + '%');
+            sheen.style.setProperty('--sheen-y', Math.round(y * 100) + '%');
+          }
+        });
+
+        tiltZone.addEventListener('pointerleave', function () {
+          disc.style.transform = '';
+          if (isSpinning) {
+            disc.classList.add('is-spinning');
+          }
+        });
+      }
+
+      if (spinBtn && disc) {
+        spinBtn.addEventListener('click', function () {
+          isSpinning = !isSpinning;
+          spinBtn.setAttribute('aria-pressed', String(isSpinning));
+          var label = spinBtn.querySelector('[data-design-text-token]');
+          if (isSpinning) {
+            disc.classList.add('is-spinning');
+            spinBtn.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+            spinBtn.classList.add('bg-primary', 'text-on-primary');
+            if (label) label.textContent = 'Auto-Rotate 3D: On';
+          } else {
+            disc.classList.remove('is-spinning');
+            disc.style.transform = 'rotateX(12deg) rotateY(-8deg)';
+            spinBtn.classList.remove('bg-primary', 'text-on-primary');
+            spinBtn.classList.add('bg-surface-container-lowest', 'text-on-surface');
+            if (label) label.textContent = 'Auto-Rotate 3D: Off';
+          }
+        });
+      }
+
+      if (resetTiltBtn && disc) {
+        resetTiltBtn.addEventListener('click', function () {
+          disc.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      // Platter Switcher
+      var pickBtns = document.querySelectorAll('.platter-pick');
+      pickBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-platter-key');
+          var data = platters[key];
+          if (!data) return;
+          activePlatterKey = key;
+          document.getElementById('active-platter-img').src = data.img;
+          document.getElementById('active-platter-title').textContent = data.title;
+          document.getElementById('active-platter-tag').textContent = data.tag;
+          document.getElementById('active-platter-price').textContent = '$' + data.price;
+          document.getElementById('active-platter-desc').textContent = data.desc;
+          document.getElementById('callout-1').textContent = data.c1;
+          document.getElementById('callout-2').textContent = data.c2;
+
+          pickBtns.forEach(function (b) {
+            b.classList.remove('ring-2', 'ring-primary');
+          });
+          btn.classList.add('ring-2', 'ring-primary');
+        });
+      });
+
+      // Menu Category Tabs
+      var menuTabs = document.querySelectorAll('.menu-tab');
+      var menuCards = document.querySelectorAll('.menu-card');
+      menuTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var cat = tab.getAttribute('data-category');
+          menuTabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-primary', 'text-on-primary');
+            t.classList.add('text-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('bg-primary', 'text-on-primary');
+          tab.classList.remove('text-on-surface-variant');
+
+          menuCards.forEach(function (card) {
+            if (cat === 'all' || card.getAttribute('data-category') === cat) {
+              card.hidden = false;
+            } else {
+              card.hidden = true;
+            }
+          });
+        });
+      });
+
+      // Cart State
+      var cart = [
+        { id: 'royal-thali', name: 'Royal Gujarati Thali', price: 28.00, qty: 1 },
+        { id: 'mango-lassi', name: 'Saffron Mango Lassi', price: 7.50, qty: 1 }
+      ];
+
+      function renderCart() {
+        var list = document.getElementById('cart-items-list');
+        var countEl = document.getElementById('cart-count');
+        var subtotalEl = document.getElementById('cart-subtotal');
+        var totalQty = 0;
+        var subtotal = 0;
+
+        list.innerHTML = '';
+        if (cart.length === 0) {
+          list.innerHTML = '<p class="font-body text-body-md text-on-surface-variant">Your order bag is empty. Add a platter or drink from the menu.</p>';
+        } else {
+          cart.forEach(function (item, idx) {
+            totalQty += item.qty;
+            subtotal += item.price * item.qty;
+            var row = document.createElement('div');
+            row.className = 'flex items-center justify-between gap-3 rounded bg-surface-container-low p-3';
+            row.innerHTML =
+              '<div>' +
+                '<p class="font-body text-title-md text-on-surface">' + item.name + '</p>' +
+                '<p class="font-mono text-body-sm text-primary tabular-nums">$' + (item.price * item.qty).toFixed(2) + '</p>' +
+              '</div>' +
+              '<div class="flex items-center gap-2">' +
+                '<button type="button" data-qty-idx="' + idx + '" data-delta="-1" class="h-7 w-7 rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high">-</button>' +
+                '<span class="font-mono text-body-md tabular-nums w-5 text-center">' + item.qty + '</span>' +
+                '<button type="button" data-qty-idx="' + idx + '" data-delta="1" class="h-7 w-7 rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high">+</button>' +
+              '</div>';
+            list.appendChild(row);
+          });
+        }
+
+        countEl.textContent = String(totalQty);
+        subtotalEl.textContent = '$' + subtotal.toFixed(2);
+
+        list.querySelectorAll('button[data-qty-idx]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var idx = Number(b.getAttribute('data-qty-idx'));
+            var delta = Number(b.getAttribute('data-delta'));
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            renderCart();
+          });
+        });
+      }
+
+      function addToCart(id, name, price) {
+        var existing = cart.find(function (i) { return i.id === id; });
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ id: id, name: name, price: Number(price), qty: 1 });
+        }
+        renderCart();
+      }
+
+      document.querySelectorAll('.add-to-order-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          addToCart(
+            btn.getAttribute('data-add-id'),
+            btn.getAttribute('data-add-name'),
+            btn.getAttribute('data-add-price')
+          );
+        });
+      });
+
+      var addActivePlatterBtn = document.getElementById('add-active-platter-btn');
+      if (addActivePlatterBtn) {
+        addActivePlatterBtn.addEventListener('click', function () {
+          var p = platters[activePlatterKey];
+          if (p) {
+            addToCart(activePlatterKey + '-platter', p.title, p.price);
+            if (cartDrawer && cartDrawer.showModal) cartDrawer.showModal();
+          }
+        });
+      }
+
+      // Cart Drawer & Confirmation Modal
+      var cartDrawer = document.getElementById('cart-drawer');
+      var openCartBtn = document.getElementById('open-cart-btn');
+      var closeCartBtn = document.getElementById('close-cart-btn');
+      var checkoutBtn = document.getElementById('checkout-btn');
+
+      if (openCartBtn && cartDrawer) {
+        openCartBtn.addEventListener('click', function () {
+          renderCart();
+          cartDrawer.showModal();
+        });
+      }
+      if (closeCartBtn && cartDrawer) {
+        closeCartBtn.addEventListener('click', function () {
+          cartDrawer.close();
+        });
+      }
+
+      var confirmModal = document.getElementById('confirm-modal');
+      var closeConfirmBtn = document.getElementById('close-confirm-btn');
+      var doneConfirmBtn = document.getElementById('done-confirm-btn');
+
+      if (checkoutBtn && cartDrawer && confirmModal) {
+        checkoutBtn.addEventListener('click', function () {
+          cartDrawer.close();
+          document.getElementById('confirm-modal-title').textContent = 'Pickup Order Sent to Kitchen';
+          document.getElementById('confirm-modal-desc').textContent = 'Ready in 20–25 minutes at The Arch Bistro counter.';
+          document.getElementById('confirm-modal-summary').textContent = 'Order Total: ' + document.getElementById('cart-subtotal').textContent + ' · 136 Mercer Corner';
+          confirmModal.showModal();
+        });
+      }
+
+      // Reservation Time Chips & Form
+      var selectedTime = '7:30 PM';
+      var timeChips = document.querySelectorAll('.time-chip');
+      timeChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          selectedTime = chip.getAttribute('data-time');
+          timeChips.forEach(function (c) {
+            c.classList.remove('bg-primary', 'text-on-primary');
+            c.classList.add('bg-surface-container', 'text-on-surface');
+          });
+          chip.classList.remove('bg-surface-container', 'text-on-surface');
+          chip.classList.add('bg-primary', 'text-on-primary');
+        });
+      });
+
+      var resForm = document.getElementById('reservation-form');
+      if (resForm && confirmModal) {
+        resForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var guests = document.getElementById('res-guests').value;
+          var date = document.getElementById('res-date').value;
+          var seating = document.getElementById('res-seating').value;
+          document.getElementById('confirm-modal-title').textContent = 'Table Reserved';
+          document.getElementById('confirm-modal-desc').textContent = 'We look forward to hosting you at The Arch Bistro.';
+          document.getElementById('confirm-modal-summary').textContent = guests + ' · ' + date + ' at ' + selectedTime + ' · ' + seating;
+          confirmModal.showModal();
+        });
+      }
+
+      if (closeConfirmBtn && confirmModal) {
+        closeConfirmBtn.addEventListener('click', function () { confirmModal.close(); });
+      }
+      if (doneConfirmBtn && confirmModal) {
+        doneConfirmBtn.addEventListener('click', function () { confirmModal.close(); });
+      }
+
+      renderCart();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,749 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive 3D Platter Viewer — The Arch Bistro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cdb5159d8a1eb2ea===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8F3B0D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#AE5224',
+        'on-primary-container': '#FFECE5',
+        'secondary': '#B12D02',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FE6339',
+        'on-secondary-container': '#5D1300',
+        'tertiary': '#365B4D',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#4E7465',
+        'on-tertiary-container': '#CFF8E6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFF8F7',
+        'on-background': '#2B1616',
+        'surface': '#FFF8F7',
+        'surface-dim': '#F7D1D0',
+        'surface-bright': '#FFF8F7',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFF0EF',
+        'surface-container': '#FFE9E8',
+        'surface-container-high': '#FFE1E0',
+        'surface-container-highest': '#FFDAD9',
+        'on-surface': '#2B1616',
+        'surface-variant': '#F9DDD2',
+        'on-surface-variant': '#56433B',
+        'outline': '#897269',
+        'outline-variant': '#DCC1B6',
+        'inverse-surface': '#422A2A',
+        'inverse-on-surface': '#FFEDEC',
+        'inverse-primary': '#FFB596',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Bodoni"', 'sans-serif'],
+        'headline': ['"Libre Bodoni"', 'sans-serif'],
+        'title': ['"Epilogue"', 'sans-serif'],
+        'body': ['"Epilogue"', 'sans-serif'],
+        'label': ['"Epilogue"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'platter-tilt': '280ms',
+        'surface-enter': '350ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'platter-tilt': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'platter-tilt': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&amp;family=Libre+Bodoni:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* 3D Platter Viewport */
+    .viewer-stage {
+      perspective: 1200px;
+      touch-action: none;
+    }
+    .viewer-platter {
+      transform-style: preserve-3d;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .viewer-platter.is-dragging {
+      transition: none;
+    }
+    .viewer-platter.is-turntable {
+      animation: viewerTurntable 20s linear infinite;
+    }
+    .viewer-rim {
+      transform: translateZ(-18px);
+    }
+    .viewer-pin {
+      transform: translateZ(38px);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease-out;
+    }
+    .viewer-platter.is-exploded .viewer-pin {
+      transform: translateZ(62px);
+    }
+    .viewer-sheen {
+      background: radial-gradient(circle at var(--sx, 35%) var(--sy, 30%), rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 62%);
+      pointer-events: none;
+    }
+    @keyframes viewerTurntable {
+      0%   { transform: rotateX(24deg) rotateY(0deg) rotateZ(0deg) scale(1); }
+      25%  { transform: rotateX(18deg) rotateY(10deg) rotateZ(90deg) scale(1); }
+      50%  { transform: rotateX(24deg) rotateY(0deg) rotateZ(180deg) scale(1); }
+      75%  { transform: rotateX(18deg) rotateY(-10deg) rotateZ(270deg) scale(1); }
+      100% { transform: rotateX(24deg) rotateY(0deg) rotateZ(360deg) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .viewer-platter.is-turntable {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Navigation Header (Shell Parity with TheArchBistro.html) -->
+    <header class="sticky top-0 z-40 border-b border-outline-variant bg-surface/95">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-gutter-md py-gutter-md lg:px-page-margin">
+        <a href="../the-arch-bistro/TheArchBistro.html" class="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">architecture</span>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">The Arch Bistro</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-8">
+          <a href="#viewer-workspace" class="font-label text-label-lg text-primary border-b-2 border-primary pb-0.5" data-design-text-token="label-lg">3D Platters</a>
+          <a href="../the-arch-bistro/TheArchBistro.html#menu" class="font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:text-primary" data-design-text-token="label-lg">Menu &amp; Order</a>
+          <a href="../the-arch-bistro/TheArchBistro.html#story" class="font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:text-primary" data-design-text-token="label-lg">Our Story</a>
+          <a href="../the-arch-bistro/TheArchBistro.html#reserve" class="font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:text-primary" data-design-text-token="label-lg">Reservations</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <!-- COMPONENT: button-with-icon -->
+          <button id="open-cart-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2 rounded-full bg-surface-container px-5 py-2.5 text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container-high active:scale-95">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">shopping_bag</span>
+            <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">Order (<span id="cart-count">1</span>)</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="../the-arch-bistro/TheArchBistro.html#reserve" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-primary px-6 py-2.5 text-on-primary shadow-sm transition-transform duration-state-change ease-state-change hover:bg-primary-container active:scale-95">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Reserve a Table</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="viewer-workspace" class="flex-1 mx-auto w-full max-w-7xl px-gutter-md py-8 lg:px-page-margin">
+
+      <!-- Compact Page Title & Platter Switcher Bar -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <p class="font-label text-label-sm uppercase tracking-widest text-primary mb-1" data-design-text-token="label-sm">
+            Interactive Culinary Studio
+          </p>
+          <h1 class="font-display text-headline-lg-mobile md:text-display-md text-on-surface" data-design-text-token="display-md">
+            3D Platter Viewer
+          </h1>
+        </div>
+
+        <!-- Platter Switcher Tabs -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+          <div role="tablist" aria-label="Select 3D platter" class="inline-flex flex-wrap items-center gap-1 rounded-full bg-surface-container p-1">
+            <button role="tab" data-platter="royal" aria-selected="true" class="platter-tab rounded-full bg-primary px-4 py-2 text-on-primary transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Royal Thali</span>
+            </button>
+            <button role="tab" data-platter="festive" aria-selected="false" class="platter-tab rounded-full px-4 py-2 text-on-surface-variant transition-colors duration-state-change hover:text-on-surface">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Festive Saffron</span>
+            </button>
+            <button role="tab" data-platter="kadhi" aria-selected="false" class="platter-tab rounded-full px-4 py-2 text-on-surface-variant transition-colors duration-state-change hover:text-on-surface">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Kadhi &amp; Rice</span>
+            </button>
+            <button role="tab" data-platter="sev" aria-selected="false" class="platter-tab rounded-full px-4 py-2 text-on-surface-variant transition-colors duration-state-change hover:text-on-surface">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Sev Tameta</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main 12-Column 3D Viewer + Tasting Inspector -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left: 3D Orbit Stage (7 cols) -->
+        <section aria-label="Interactive 3D Platter Canvas" class="lg:col-span-7 rounded-xl bg-surface-container-low p-6 shadow-sm">
+          <!-- Top Camera Controls & Telemetry -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-preset="bistro" class="preset-chip rounded-full bg-primary px-3.5 py-1.5 text-on-primary transition-colors duration-state-change">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">45° Bistro</span>
+              </button>
+              <button type="button" data-preset="top" class="preset-chip rounded-full bg-surface-container-lowest px-3.5 py-1.5 text-on-surface transition-colors duration-state-change hover:bg-surface-container">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Top-Down</span>
+              </button>
+              <button type="button" data-preset="relief" class="preset-chip rounded-full bg-surface-container-lowest px-3.5 py-1.5 text-on-surface transition-colors duration-state-change hover:bg-surface-container">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Low Relief</span>
+              </button>
+              <button id="turntable-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-1 rounded-full bg-surface-container-lowest px-3.5 py-1.5 text-on-surface transition-colors duration-state-change hover:bg-surface-container">
+                <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">360</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Turntable</span>
+              </button>
+            </div>
+
+            <span id="telemetry-readout" class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+              Pitch 22° · Yaw -8° · 1.00x
+            </span>
+          </div>
+
+          <!-- Interactive Drag-to-Orbit 3D Stage -->
+          <div id="viewer-stage" class="viewer-stage relative flex h-[430px] md:h-[490px] w-full items-center justify-center overflow-hidden rounded-lg bg-surface-container/60 cursor-grab active:cursor-grabbing">
+            <!-- Grounded table shadow -->
+            <div class="absolute bottom-8 h-14 w-80 rounded-full bg-on-surface/20 blur-2xl pointer-events-none"></div>
+
+            <!-- 3D Platter -->
+            <div id="viewer-platter" class="viewer-platter is-exploded relative h-[330px] w-[330px] md:h-[390px] md:w-[390px] rounded-full shadow-2xl" style="transform: rotateX(22deg) rotateY(-8deg) scale(1);">
+              <div class="viewer-rim absolute inset-0 rounded-full bg-outline/35"></div>
+
+              <div class="relative h-full w-full overflow-hidden rounded-full bg-surface-container-lowest ring-4 ring-surface-container-lowest">
+                <img id="viewer-img" src="https://lh3.googleusercontent.com/aida/ALJJyrB5mgdKzu6-r1_KsiUiO6RJalOZYqG1cWlt2EYQv99hejX707akfYIdrcUVNteIR6QcOO2FVwdVeGaUBLDeM64I1BYzzI2vpaCQrTZBur9bFIxusMo56hUhlYLBSeJMdxWwOmSE-UOWcd4YiG1zpZRb52BQ4KLq-yYm_RRnaWvvTxvJZCxvHIepoAxnUh5XM69D7NvTWihbCV9Gg0ym1UpvBDD_8HLLM0U_II0Eth1sn7hgYWfmTTDyo54p" alt="Royal Gujarati Thali 3D View" class="h-full w-full object-cover scale-110 select-none pointer-events-none" data-stitch-original-src="79a7f2b6d3019dad===../../uploads/gemini_generated_image_lmclirlmclirlmcl-bcda50.png">
+                <div id="viewer-sheen" class="viewer-sheen absolute inset-0 rounded-full"></div>
+              </div>
+
+              <!-- Clickable 3D Hotspot Pins -->
+              <button type="button" data-hotspot="0" class="viewer-pin hotspot-pin absolute top-[12%] left-[44%] inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary text-on-primary shadow-lg ring-2 ring-surface-container-lowest" aria-label="Inspect dish 1">
+                <span class="font-mono text-label-sm tabular-nums">1</span>
+              </button>
+              <button type="button" data-hotspot="1" class="viewer-pin hotspot-pin absolute top-[46%] left-[14%] inline-flex h-8 w-8 items-center justify-center rounded-full bg-surface-container-lowest text-on-surface shadow-lg ring-2 ring-primary hover:bg-primary hover:text-on-primary" aria-label="Inspect dish 2">
+                <span class="font-mono text-label-sm tabular-nums">2</span>
+              </button>
+              <button type="button" data-hotspot="2" class="viewer-pin hotspot-pin absolute bottom-[16%] right-[24%] inline-flex h-8 w-8 items-center justify-center rounded-full bg-surface-container-lowest text-on-surface shadow-lg ring-2 ring-primary hover:bg-primary hover:text-on-primary" aria-label="Inspect dish 3">
+                <span class="font-mono text-label-sm tabular-nums">3</span>
+              </button>
+            </div>
+
+            <!-- Subtle Drag Hint -->
+            <div class="absolute bottom-3 left-4 inline-flex items-center gap-1.5 rounded-full bg-surface-container-lowest/90 px-3 py-1 shadow-sm pointer-events-none">
+              <span class="material-symbols-outlined text-body-sm text-primary" aria-hidden="true">drag_pan</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Drag to orbit · Click pins 1–3 to inspect</span>
+            </div>
+          </div>
+
+          <!-- Bottom Zoom & 3D Relief Controls -->
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <label for="zoom-slider" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Zoom</label>
+              <input id="zoom-slider" type="range" min="0.85" max="1.25" step="0.05" value="1" class="w-36 accent-primary">
+            </div>
+
+            <button id="explode-btn" type="button" aria-pressed="true" class="inline-flex items-center gap-1.5 rounded-full bg-tertiary px-4 py-1.5 text-on-tertiary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">layers</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">3D Pin Relief: Raised</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Right: Dish Inspector & Customizer (5 cols) -->
+        <aside class="lg:col-span-5 flex flex-col gap-5">
+
+          <!-- Platter Header Card -->
+          <div class="rounded-md bg-surface-container-lowest p-6 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span id="viewer-tag" class="inline-flex items-center rounded-full bg-tertiary px-3 py-1 font-label text-label-sm text-on-tertiary" data-design-text-token="label-sm">12-Bowl Feast</span>
+              <span id="viewer-price" class="font-mono text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">$28.00</span>
+            </div>
+            <h2 id="viewer-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2" data-design-text-token="headline-lg">
+              Royal Gujarati Thali
+            </h2>
+            <p id="viewer-desc" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Twelve seasonal katoris served on hammered steel with warm phulka rotis, poori, papad, and jeera rice.
+            </p>
+          </div>
+
+          <!-- Active Hotspot Dish Detail -->
+          <div class="rounded-md bg-surface-container-low p-6">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-label text-label-sm uppercase tracking-wider text-primary" data-design-text-token="label-sm">
+                Inspecting Pin <span id="pin-num">1</span>
+              </span>
+              <span id="pin-diet" class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">Vegetarian · Mild</span>
+            </div>
+            <h3 id="pin-title" class="font-headline text-title-lg text-on-surface mb-1" data-design-text-token="title-lg">
+              Paneer Makhani
+            </h3>
+            <p id="pin-notes" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Charred cottage cheese simmered in velvet heirloom tomato, butter, and kasuri methi gravy.
+            </p>
+          </div>
+
+          <!-- Spice & Drink Pairing Customizer -->
+          <div class="rounded-md bg-surface-container-lowest p-6 shadow-sm space-y-5">
+            <div>
+              <span class="block font-label text-label-sm text-on-surface-variant mb-2" data-design-text-token="label-sm">Kitchen Spice Level</span>
+              <div class="flex flex-wrap items-center gap-2" id="spice-chips">
+                <button type="button" data-spice="Mild" class="spice-chip rounded-full bg-surface-container px-4 py-1.5 text-on-surface transition-colors duration-state-change">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Mild</span>
+                </button>
+                <button type="button" data-spice="Medium" class="spice-chip rounded-full bg-primary px-4 py-1.5 text-on-primary transition-colors duration-state-change">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Medium</span>
+                </button>
+                <button type="button" data-spice="Fiery" class="spice-chip rounded-full bg-surface-container px-4 py-1.5 text-on-surface transition-colors duration-state-change">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Fiery</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <span class="block font-label text-label-sm text-on-surface-variant mb-2" data-design-text-token="label-sm">Pair with a Craft Drink</span>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" data-drink="Saffron Mango Lassi" data-drink-price="7.50" class="drink-pair flex items-center gap-2.5 rounded bg-surface-container-low p-2.5 text-left transition-colors duration-state-change hover:bg-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBuYh6v-c3jd0UojLq-qGQG6uaNQp1dOoFhRmJdF8Ttc7zczwXJdeuBgJuwD71mOV0287u01MG3TwlJnd3QQXXzGqVxUAsaPkZUX19-PoCPOONn7tNeW1hNs_Fzw73WgQnqRMS68HcU-cUF0gBeYHm-jK9JK46P27i-NdW215SDZOEyrdnHTdS1QxCNQI1_2Kc8Qm6Z4BEYVADObSjRzzVQ7s-tdqhIgQCn3bQn5-tSzQcXOtC95q4sMd4" alt="Saffron Mango Lassi" class="h-10 w-10 rounded object-contain bg-surface-container-lowest p-0.5 shrink-0" data-stitch-original-src="cc1034bb4d00066e===../../uploads/mango-lassi-with-pistachio-garnish-17a395.png">
+                  <div>
+                    <p class="font-body text-label-sm text-on-surface" data-design-text-token="label-sm">Mango Lassi</p>
+                    <p class="font-mono text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">+$7.50</p>
+                  </div>
+                </button>
+
+                <button type="button" data-drink="Herbed Spiced Chaas" data-drink-price="6.00" class="drink-pair flex items-center gap-2.5 rounded bg-surface-container-low p-2.5 text-left transition-colors duration-state-change hover:bg-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgckWTN5p2i9-OYmNOfjcq9riP8O8D7Q1DPtl3pvizRmYzvU3kNUtSHXd-ZBSZvjAv_X6QqNX-gbVvYTY3rgHjldNmlWJtzGUkW-tKGGroz0O13jlG4i95MGuHExP13GRu3ru5mKgVbljjm3FCI9ttikK9H61zmzkAJx-qDtfkaZluLiHejH7ZoB7RHQU6DrxWiNJPLq6kjFew-eYQElNz5-c0KNqY2SDc9nfu2G85Ncjf8EeBY20HIKL0" alt="Herbed Spiced Chaas" class="h-10 w-10 rounded object-contain bg-surface-container-lowest p-0.5 shrink-0" data-stitch-original-src="d9d2d61fb4e4d1dc===../../uploads/herbed-spiced-yogurt-drink-34f6b9.png">
+                  <div>
+                    <p class="font-body text-label-sm text-on-surface" data-design-text-token="label-sm">Spiced Chaas</p>
+                    <p class="font-mono text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">+$6.00</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <button id="add-viewer-order-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-on-primary shadow-sm transition-transform duration-state-change hover:bg-primary-container active:scale-95">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Add Customized Platter to Order</span>
+            </button>
+          </div>
+
+        </aside>
+      </div>
+    </main>
+
+    <!-- Footer (Shell Parity) -->
+    <footer class="border-t border-outline-variant bg-surface-container-low py-10 mt-12">
+      <div class="mx-auto flex max-w-7xl flex-col md:flex-row items-start md:items-center justify-between gap-6 px-gutter-md lg:px-page-margin">
+        <div>
+          <p class="font-headline text-title-lg text-on-surface mb-1" data-design-text-token="title-lg">The Arch Bistro</p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">136 Mercer Corner · Open Tue–Sun, 5:00 PM – 11:00 PM</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="../the-arch-bistro/TheArchBistro.html" class="font-label text-label-sm text-on-surface-variant hover:text-primary" data-design-text-token="label-sm">Home</a>
+          <a href="../the-arch-bistro/TheArchBistro.html#menu" class="font-label text-label-sm text-on-surface-variant hover:text-primary" data-design-text-token="label-sm">Online Order</a>
+          <a href="../the-arch-bistro/TheArchBistro.html#reserve" class="font-label text-label-sm text-on-surface-variant hover:text-primary" data-design-text-token="label-sm">Reservations</a>
+          <span class="font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">(555) 234-8910</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Slide-out Order Drawer -->
+    <dialog id="cart-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="cart-drawer-title" class="ml-auto h-full max-h-none w-full max-w-md bg-surface-container-lowest p-6 text-on-surface shadow-2xl backdrop:bg-on-surface/40">
+      <div class="flex h-full flex-col justify-between">
+        <div>
+          <header class="mb-6 flex items-center justify-between border-b border-outline-variant pb-4">
+            <h2 id="cart-drawer-title" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Your Order Bag</h2>
+            <button id="close-cart-btn" type="button" aria-label="Close order bag" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </header>
+          <div id="cart-items-list" class="space-y-4"></div>
+        </div>
+        <div class="border-t border-outline-variant pt-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Subtotal</span>
+            <span id="cart-subtotal" class="font-mono text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">$28.00</span>
+          </div>
+          <button id="checkout-btn" type="button" class="w-full rounded-full bg-primary py-3.5 text-on-primary shadow-sm transition-colors duration-state-change hover:bg-primary-container">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Place Pickup Order</span>
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+  </div>
+
+  <script data-stitch-original-script="79a7f2b6d3019dad===../../uploads/gemini_generated_image_lmclirlmclirlmcl-bcda50.png|||776600d43a33981d===../../uploads/gemini_generated_image_z2ooyvz2ooyvz2oo-77e2de.png|||77cc273ffa9f0f03===../../uploads/kadhi-curry-and-basmati-rice-thali-f3d6d2.png|||403332ed07dd8ea1===../../uploads/vibrant-sev-tomato-curry-bowl-d0274d.png">
+    (function () {
+      var platters = {
+        royal: {
+          title: 'Royal Gujarati Thali',
+          tag: '12-Bowl Feast',
+          price: 28.00,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrB5mgdKzu6-r1_KsiUiO6RJalOZYqG1cWlt2EYQv99hejX707akfYIdrcUVNteIR6QcOO2FVwdVeGaUBLDeM64I1BYzzI2vpaCQrTZBur9bFIxusMo56hUhlYLBSeJMdxWwOmSE-UOWcd4YiG1zpZRb52BQ4KLq-yYm_RRnaWvvTxvJZCxvHIepoAxnUh5XM69D7NvTWihbCV9Gg0ym1UpvBDD_8HLLM0U_II0Eth1sn7hgYWfmTTDyo54p',
+          desc: 'Twelve seasonal katoris served on hammered steel with warm phulka rotis, poori, papad, and jeera rice.',
+          hotspots: [
+            { name: 'Paneer Makhani', diet: 'Vegetarian · Mild', notes: 'Charred cottage cheese simmered in velvet heirloom tomato, butter, and kasuri methi gravy.' },
+            { name: 'Warm Gulab Jamun', diet: 'House Dessert', notes: 'Cardamom-scented milk dumplings steeped in rosewater saffron syrup.' },
+            { name: 'Boondi Raita & Mint Chutney', diet: 'Cooling Side', notes: 'Whisked yogurt with crisp gram-flour pearls, roasted cumin, and fresh garden mint.' }
+          ]
+        },
+        festive: {
+          title: 'Festive Saffron Thali',
+          tag: 'Chef Special',
+          price: 32.00,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrB9OdyFgKjUhZmBXz2RKmNPZf018_INO__rKePEreLf72J7TEPFxXq4UCVTMMItvB7yOvE4_pQBfr9nFB8JUcif50Wo1mFjgaEIO6WsLhTlP3gi2o2SNLj1GV4JEb-Vfqv5_cFHwLFOFwxWkqdifk4baQANSvd3bqvdP3CRCJ5C-5fRGH6k28lX4igMNOTwPxNyOsiueSaKuGDcsMPyUA4q3HOQpKsRmYGogZUlTFwc_1Xh_EHaBHj1OW9s',
+          desc: 'Celebratory thali centered on cashew-saffron pulao, palak paneer, beetroot raita, and pistachio halwa.',
+          hotspots: [
+            { name: 'Beetroot Mint Raita', diet: 'Vegetarian · Fresh', notes: 'Ruby-tinted yogurt folded with grated roasted beets, toasted cumin, and mint.' },
+            { name: 'Cashew Saffron Pulao', diet: 'Aromatic Center', notes: 'Long-grain basmati infused with Kashmiri saffron, green peas, pomegranate, and roasted cashews.' },
+            { name: 'Saffron Pistachio Halwa', diet: 'Warm Dessert', notes: 'Slow-toasted semolina pudding finished with ghee, cardamom, and slivered pistachios.' }
+          ]
+        },
+        kadhi: {
+          title: 'Kadhi & Basmati Thali',
+          tag: 'Gluten-Free · Mild',
+          price: 18.00,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDcFFyk8VswhvjIKG7-2npU9qRG2dYVOxFsRA61lt-ePNjs89p_98QPXJGISCJbKazdEU1BcKNJS8hyfSgnF7uKjfBJHdsZpyT6sRmVofdbIflEQ4IGj04pt2vlxAsYTbcNhUaxXK0GILT8lMM_tLRzR0742x5j5Cj9JD31N8ukvbHfa8tjeTolyaVfSE86NUB1Twfa371jALbPK6szRaT3aiNwJzmnYojeJs-Lp8JdzYkFRlzi6Nk5R7m1',
+          desc: 'Silky yogurt-gram curry tempered with curry leaves and dried red chilies alongside fragrant basmati rice.',
+          hotspots: [
+            { name: 'Tempered Gujarati Kadhi', diet: 'Gluten-Free · Mild', notes: 'Tangy yogurt broth whisked with besan, tempered in ghee with mustard seeds and curry leaves.' },
+            { name: 'Cilantro Basmati Rice', diet: 'Steamed Grain', notes: 'Fluffy aged basmati rice garnished with fresh chopped coriander.' },
+            { name: 'Whole Dried Chilies', diet: 'Aromatic Tadka', notes: 'Crisp-blistered red chilies adding gentle smoky warmth without overpowering heat.' }
+          ]
+        },
+        sev: {
+          title: 'Sev Tameta Curry Bowl',
+          tag: 'Medium Spice',
+          price: 16.00,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrD7YuOd_-b5Ht5gndtD6b5XI4OFGLVwkVyCi6pfSEmZNOeu34m1GWvLTV1z3CwhAKIhGPvYpYx7IBBsk-pSDAb_PERU5ecdmX7G2K29ICGrWJyKdYQyYcjG5UE7KFFZAcRuzDuN8p5hj2kFerQ565dgLHW71NbITbaNk_gSWkte2JRF4yUIBYILAawqQ58kITScKUm8iPKthCL_WAL611Gn7fNYR8MkLy7k53ZSGVj0Dnilu8yzW2G749HZ',
+          desc: 'Sweet-tangy heirloom tomato curry topped generously with crisp gram-flour sev and fresh cilantro.',
+          hotspots: [
+            { name: 'Crispy Besan Sev', diet: 'Crunchy Topping', notes: 'Golden spiced chickpea-flour noodles scattered tableside for contrast.' },
+            { name: 'Heirloom Tomato Gravy', diet: 'Vegan · Medium', notes: 'Slow-cooked vine tomatoes balanced with jaggery, ginger, and mustard seed tadka.' },
+            { name: 'Fresh Cilantro & Peppers', diet: 'Bright Finish', notes: 'Hand-torn coriander leaves and diced green chilies for crisp herbal aroma.' }
+          ]
+        }
+      };
+
+      var currentKey = 'royal';
+      var currentHotspot = 0;
+      var selectedSpice = 'Medium';
+      var selectedDrink = null;
+
+      var pitch = 22;
+      var yaw = -8;
+      var zoom = 1;
+      var isDragging = false;
+      var startX = 0;
+      var startY = 0;
+      var isTurntable = false;
+
+      var stage = document.getElementById('viewer-stage');
+      var platter = document.getElementById('viewer-platter');
+      var sheen = document.getElementById('viewer-sheen');
+      var telemetry = document.getElementById('telemetry-readout');
+      var zoomSlider = document.getElementById('zoom-slider');
+      var turntableBtn = document.getElementById('turntable-btn');
+      var explodeBtn = document.getElementById('explode-btn');
+
+      function applyTransform() {
+        if (!platter) return;
+        platter.style.transform = 'rotateX(' + pitch.toFixed(0) + 'deg) rotateY(' + yaw.toFixed(0) + 'deg) scale(' + zoom.toFixed(2) + ')';
+        if (telemetry) {
+          telemetry.textContent = 'Pitch ' + Math.round(pitch) + '° · Yaw ' + Math.round(yaw) + '° · ' + zoom.toFixed(2) + 'x';
+        }
+        if (sheen) {
+          var sx = Math.max(10, Math.min(90, 50 + yaw * 1.1));
+          var sy = Math.max(10, Math.min(90, 50 - pitch * 1.1));
+          sheen.style.setProperty('--sx', Math.round(sx) + '%');
+          sheen.style.setProperty('--sy', Math.round(sy) + '%');
+        }
+      }
+
+      if (stage && platter) {
+        stage.addEventListener('pointerdown', function (e) {
+          if (e.target.closest('.hotspot-pin')) return;
+          isDragging = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          isTurntable = false;
+          platter.classList.remove('is-turntable');
+          platter.classList.add('is-dragging');
+          if (turntableBtn) turntableBtn.setAttribute('aria-pressed', 'false');
+        });
+
+        window.addEventListener('pointermove', function (e) {
+          if (!isDragging) return;
+          var dx = e.clientX - startX;
+          var dy = e.clientY - startY;
+          startX = e.clientX;
+          startY = e.clientY;
+          yaw = Math.max(-35, Math.min(35, yaw + dx * 0.25));
+          pitch = Math.max(-20, Math.min(45, pitch - dy * 0.25));
+          applyTransform();
+        });
+
+        window.addEventListener('pointerup', function () {
+          if (!isDragging) return;
+          isDragging = false;
+          platter.classList.remove('is-dragging');
+        });
+      }
+
+      if (zoomSlider) {
+        zoomSlider.addEventListener('input', function () {
+          zoom = Number(zoomSlider.value);
+          isTurntable = false;
+          platter.classList.remove('is-turntable');
+          applyTransform();
+        });
+      }
+
+      document.querySelectorAll('.preset-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var preset = chip.getAttribute('data-preset');
+          isTurntable = false;
+          platter.classList.remove('is-turntable');
+          if (turntableBtn) {
+            turntableBtn.setAttribute('aria-pressed', 'false');
+            turntableBtn.classList.remove('bg-primary', 'text-on-primary');
+            turntableBtn.classList.add('bg-surface-container-lowest', 'text-on-surface');
+          }
+          document.querySelectorAll('.preset-chip').forEach(function (c) {
+            c.classList.remove('bg-primary', 'text-on-primary');
+            c.classList.add('bg-surface-container-lowest', 'text-on-surface');
+          });
+          chip.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+          chip.classList.add('bg-primary', 'text-on-primary');
+
+          if (preset === 'top') { pitch = 0; yaw = 0; }
+          else if (preset === 'bistro') { pitch = 22; yaw = -8; }
+          else if (preset === 'relief') { pitch = 38; yaw = 14; }
+          applyTransform();
+        });
+      });
+
+      if (turntableBtn) {
+        turntableBtn.addEventListener('click', function () {
+          isTurntable = !isTurntable;
+          turntableBtn.setAttribute('aria-pressed', String(isTurntable));
+          if (isTurntable) {
+            platter.classList.add('is-turntable');
+            turntableBtn.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+            turntableBtn.classList.add('bg-primary', 'text-on-primary');
+          } else {
+            platter.classList.remove('is-turntable');
+            turntableBtn.classList.remove('bg-primary', 'text-on-primary');
+            turntableBtn.classList.add('bg-surface-container-lowest', 'text-on-surface');
+            applyTransform();
+          }
+        });
+      }
+
+      if (explodeBtn) {
+        explodeBtn.addEventListener('click', function () {
+          var active = platter.classList.toggle('is-exploded');
+          explodeBtn.setAttribute('aria-pressed', String(active));
+          var label = explodeBtn.querySelector('[data-design-text-token]');
+          if (label) label.textContent = active ? '3D Pin Relief: Raised' : '3D Pin Relief: Flat';
+        });
+      }
+
+      function renderHotspot(idx) {
+        currentHotspot = idx;
+        var item = platters[currentKey].hotspots[idx];
+        document.getElementById('pin-num').textContent = String(idx + 1);
+        document.getElementById('pin-title').textContent = item.name;
+        document.getElementById('pin-diet').textContent = item.diet;
+        document.getElementById('pin-notes').textContent = item.notes;
+
+        document.querySelectorAll('.hotspot-pin').forEach(function (pin, i) {
+          if (i === idx) {
+            pin.classList.add('bg-primary', 'text-on-primary');
+            pin.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+          } else {
+            pin.classList.remove('bg-primary', 'text-on-primary');
+            pin.classList.add('bg-surface-container-lowest', 'text-on-surface');
+          }
+        });
+      }
+
+      document.querySelectorAll('.hotspot-pin').forEach(function (pin) {
+        pin.addEventListener('click', function () {
+          renderHotspot(Number(pin.getAttribute('data-hotspot')));
+        });
+      });
+
+      document.querySelectorAll('.platter-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-platter');
+          if (!platters[key]) return;
+          currentKey = key;
+          var p = platters[key];
+          document.getElementById('viewer-img').src = p.img;
+          document.getElementById('viewer-title').textContent = p.title;
+          document.getElementById('viewer-tag').textContent = p.tag;
+          document.getElementById('viewer-price').textContent = '$' + p.price.toFixed(2);
+          document.getElementById('viewer-desc').textContent = p.desc;
+
+          document.querySelectorAll('.platter-tab').forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-primary', 'text-on-primary');
+            t.classList.add('text-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('bg-primary', 'text-on-primary');
+          tab.classList.remove('text-on-surface-variant');
+          renderHotspot(0);
+        });
+      });
+
+      document.querySelectorAll('.spice-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          selectedSpice = chip.getAttribute('data-spice');
+          document.querySelectorAll('.spice-chip').forEach(function (c) {
+            c.classList.remove('bg-primary', 'text-on-primary');
+            c.classList.add('bg-surface-container', 'text-on-surface');
+          });
+          chip.classList.remove('bg-surface-container', 'text-on-surface');
+          chip.classList.add('bg-primary', 'text-on-primary');
+        });
+      });
+
+      document.querySelectorAll('.drink-pair').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var name = btn.getAttribute('data-drink');
+          var price = Number(btn.getAttribute('data-drink-price'));
+          if (selectedDrink && selectedDrink.name === name) {
+            selectedDrink = null;
+            btn.classList.remove('ring-2', 'ring-primary');
+          } else {
+            selectedDrink = { name: name, price: price };
+            document.querySelectorAll('.drink-pair').forEach(function (b) { b.classList.remove('ring-2', 'ring-primary'); });
+            btn.classList.add('ring-2', 'ring-primary');
+          }
+        });
+      });
+
+      var cart = [
+        { name: 'Royal Gujarati Thali (Medium)', price: 28.00, qty: 1 }
+      ];
+      var cartDrawer = document.getElementById('cart-drawer');
+
+      function renderCart() {
+        var list = document.getElementById('cart-items-list');
+        var countEl = document.getElementById('cart-count');
+        var subtotalEl = document.getElementById('cart-subtotal');
+        var totalQty = 0;
+        var subtotal = 0;
+        list.innerHTML = '';
+        cart.forEach(function (item, idx) {
+          totalQty += item.qty;
+          subtotal += item.price * item.qty;
+          var row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-3 rounded bg-surface-container-low p-3';
+          row.innerHTML =
+            '<div>' +
+              '<p class="font-body text-title-md text-on-surface">' + item.name + '</p>' +
+              '<p class="font-mono text-body-sm text-primary tabular-nums">$' + (item.price * item.qty).toFixed(2) + '</p>' +
+            '</div>' +
+            '<div class="flex items-center gap-2">' +
+              '<button type="button" data-idx="' + idx + '" data-d="-1" class="h-7 w-7 rounded-full bg-surface-container text-on-surface">-</button>' +
+              '<span class="font-mono text-body-md tabular-nums w-5 text-center">' + item.qty + '</span>' +
+              '<button type="button" data-idx="' + idx + '" data-d="1" class="h-7 w-7 rounded-full bg-surface-container text-on-surface">+</button>' +
+            '</div>';
+          list.appendChild(row);
+        });
+        countEl.textContent = String(totalQty);
+        subtotalEl.textContent = '$' + subtotal.toFixed(2);
+        list.querySelectorAll('button[data-idx]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var i = Number(b.getAttribute('data-idx'));
+            cart[i].qty += Number(b.getAttribute('data-d'));
+            if (cart[i].qty <= 0) cart.splice(i, 1);
+            renderCart();
+          });
+        });
+      }
+
+      document.getElementById('add-viewer-order-btn').addEventListener('click', function () {
+        var p = platters[currentKey];
+        cart.push({ name: p.title + ' (' + selectedSpice + ')', price: p.price, qty: 1 });
+        if (selectedDrink) {
+          cart.push({ name: selectedDrink.name, price: selectedDrink.price, qty: 1 });
+        }
+        renderCart();
+        if (cartDrawer && cartDrawer.showModal) cartDrawer.showModal();
+      });
+
+      document.getElementById('open-cart-btn').addEventListener('click', function () {
+        renderCart();
+        cartDrawer.showModal();
+      });
+      document.getElementById('close-cart-btn').addEventListener('click', function () {
+        cartDrawer.close();
+      });
+
+      renderCart();
+      renderHotspot(0);
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "The Arch Bistro",
+  "description": "Artisanal Gujarati thalis, chef specials, interactive 3D platter viewer, online ordering, and table reservations at The Arch Bistro.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #8F3B0D;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #AE5224;
+  --color-on-primary-container: #FFECE5;
+  --color-secondary: #B12D02;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #FE6339;
+  --color-on-secondary-container: #5D1300;
+  --color-tertiary: #365B4D;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #4E7465;
+  --color-on-tertiary-container: #CFF8E6;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+  --color-background: #FFF8F7;
+  --color-on-background: #2B1616;
+  --color-surface: #FFF8F7;
+  --color-surface-dim: #F7D1D0;
+  --color-surface-bright: #FFF8F7;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #FFF0EF;
+  --color-surface-container: #FFE9E8;
+  --color-surface-container-high: #FFE1E0;
+  --color-surface-container-highest: #FFDAD9;
+  --color-on-surface: #2B1616;
+  --color-surface-variant: #F9DDD2;
+  --color-on-surface-variant: #56433B;
+  --color-outline: #897269;
+  --color-outline-variant: #DCC1B6;
+  --color-inverse-surface: #422A2A;
+  --color-inverse-on-surface: #FFEDEC;
+  --color-inverse-primary: #FFB596;
+
+  --font-display: "Libre Bodoni", Georgia, serif;
+  --font-headline: "Libre Bodoni", Georgia, serif;
+  --font-title: "Epilogue", system-ui, sans-serif;
+  --font-body: "Epilogue", system-ui, sans-serif;
+  --font-label: "Epilogue", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 32px;
+
+  --transition-duration-state-change: 150ms;
+  --transition-duration-platter-tilt: 280ms;
+  --transition-duration-surface-enter: 350ms;
+  --transition-duration-surface-exit: 200ms;
+
+  --transition-timing-function-state-change: ease-out;
+  --transition-timing-function-platter-tilt: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-timing-function-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --transition-timing-function-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Custom Type Scale Utilities matching Stitch Design Tokens */
+.text-display-lg {
+  font-size: 64px;
+  line-height: 70px;
+  letter-spacing: -1px;
+  font-weight: 700;
+}
+.text-display-lg-mobile {
+  font-size: 32px;
+  line-height: 38px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+.text-display-md {
+  font-size: 48px;
+  line-height: 54px;
+  letter-spacing: -0.5px;
+  font-weight: 600;
+}
+.text-display-md-mobile {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.25px;
+  font-weight: 600;
+}
+.text-headline-lg {
+  font-size: 36px;
+  line-height: 42px;
+  letter-spacing: -0.25px;
+  font-weight: 600;
+}
+.text-headline-lg-mobile {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+.text-headline-md {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+.text-title-lg {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+.text-title-md {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+.text-body-lg {
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+.text-body-md {
+  font-size: 15px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+.text-body-sm {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 400;
+}
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.25px;
+  font-weight: 600;
+}
+.text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+  font-weight: 500;
+}
+.text-mono-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+/* 3D Platter Stage & Tactile Animations (Home) */
+.platter-scene {
+  perspective: 1100px;
+}
+.platter-3d {
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.platter-3d.is-spinning {
+  animation: platterTurntable 18s linear infinite;
+}
+.platter-3d.is-spinning:hover {
+  animation-play-state: paused;
+}
+.platter-depth-rim {
+  transform: translateZ(-14px);
+}
+.platter-callout {
+  transform: translateZ(34px);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease-out;
+}
+.platter-sheen {
+  background: radial-gradient(
+    circle at var(--sheen-x, 35%) var(--sheen-y, 30%),
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  pointer-events: none;
+}
+
+@keyframes platterTurntable {
+  0%   { transform: rotateX(14deg) rotateY(0deg) rotateZ(0deg); }
+  25%  { transform: rotateX(10deg) rotateY(8deg) rotateZ(90deg); }
+  50%  { transform: rotateX(14deg) rotateY(0deg) rotateZ(180deg); }
+  75%  { transform: rotateX(10deg) rotateY(-8deg) rotateZ(270deg); }
+  100% { transform: rotateX(14deg) rotateY(0deg) rotateZ(360deg); }
+}
+
+@keyframes floatSoft {
+  0%, 100% { transform: translateZ(34px) translateY(0px); }
+  50%      { transform: translateZ(34px) translateY(-6px); }
+}
+.animate-float-soft {
+  animation: floatSoft 4.5s ease-in-out infinite;
+}
+
+/* Chef's Specials Card 3D Tilt */
+.special-tilt {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.special-tilt:hover {
+  transform: perspective(900px) rotateX(4deg) rotateY(-4deg) translateY(-4px);
+}
+
+/* 3D Platter Viewer Viewport */
+.viewer-stage {
+  perspective: 1200px;
+  touch-action: none;
+}
+.viewer-platter {
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.viewer-platter.is-dragging {
+  transition: none;
+}
+.viewer-platter.is-turntable {
+  animation: viewerTurntable 20s linear infinite;
+}
+.viewer-rim {
+  transform: translateZ(-18px);
+}
+.viewer-pin {
+  transform: translateZ(38px);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease-out;
+}
+.viewer-platter.is-exploded .viewer-pin {
+  transform: translateZ(62px);
+}
+.viewer-sheen {
+  background: radial-gradient(
+    circle at var(--sx, 35%) var(--sy, 30%),
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0) 62%
+  );
+  pointer-events: none;
+}
+
+@keyframes viewerTurntable {
+  0%   { transform: rotateX(24deg) rotateY(0deg) rotateZ(0deg) scale(1); }
+  25%  { transform: rotateX(18deg) rotateY(10deg) rotateZ(90deg) scale(1); }
+  50%  { transform: rotateX(24deg) rotateY(0deg) rotateZ(180deg) scale(1); }
+  75%  { transform: rotateX(18deg) rotateY(-10deg) rotateZ(270deg) scale(1); }
+  100% { transform: rotateX(24deg) rotateY(0deg) rotateZ(360deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .platter-3d.is-spinning,
+  .animate-float-soft,
+  .viewer-platter.is-turntable {
+    animation: none !important;
+  }
+}
